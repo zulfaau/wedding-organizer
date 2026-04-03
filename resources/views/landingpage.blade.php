@@ -50,6 +50,26 @@
             font-size: 1.05rem;
         }
 
+        .hero {
+    position: relative;
+    height: 100vh; /* Full layar */
+    background: url('{{ asset("images/wedding2.jpeg") }}') center/cover no-repeat;
+}
+
+.hero .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45); /* lapisan gelap supaya teks jelas */
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2; /* teks muncul di atas overlay */
+}
+
         /* Katalog Cards */
         .catalog-card img {
             height: 120px;
@@ -173,7 +193,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route("home") }}">JeWePe<span class="text-primary">Wedding</span></a>
+            <a class="navbar-brand fw-bold" href="{{ route("home") }}">JeWePe<span class="text-primary">WO</span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
                 aria-controls="nav" aria-expanded="false">
                 <span class="navbar-toggler-icon"></span>
@@ -182,26 +202,27 @@
             <div class="collapse navbar-collapse" id="nav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link active" href="{{ route("home") }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route("katalogs") }}">Katalog</a></li>
+                     <li class="nav-item"><a class="nav-link" href="{{ route("katalogs") }}">Katalog</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route("tentang-kami") }}">Tentang Kami</a></li>
                 </ul>
                 <div class="d-flex">
-                    <a class="btn btn-primary ms-lg-3" href="{{ route("katalogs") }}">Pesan Sekarang</a>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero -->
-    <section class="hero" id="hero">
-        <div class="container">
-            <img src="{{ asset('images/logo.jpeg') }}" class="mb-4" alt="Logo">
-            <h1>Mewujudkan Kenangan Indah di Hari Pernikahan Anda</h1>
-            <p class="text-muted mt-3">Hari istimewa Anda harus dipenuhi kebahagiaan, cinta, dan momen tak terlupakan.
-                Tujuan kami adalah menjadikan perencanaan pernikahan lebih menyenangkan.</p>
-            <a href="#katalog" class="btn btn-dark mt-4">Lihat Katalog</a>
-        </div>
-    </section>
+<section class="hero d-flex align-items-center text-center" id="hero">
+    <div class="overlay"></div>
+    <div class="container text-white">
+        <h1 class="fw-bold display-4">Mewujudkan Kenangan Indah di Hari Pernikahan Anda</h1>
+        <p class="mt-3 lead">
+            Hari istimewa Anda harus dipenuhi kebahagiaan, cinta, dan momen tak terlupakan. 
+            Tujuan kami adalah menjadikan perencanaan pernikahan lebih menyenangkan.
+        </p>
+    </div>
+</section>
+
 
     <!-- Katalog -->
     <section class="py-5" id="katalog">
@@ -224,12 +245,97 @@
         </div>
     </section>
 
-    <!-- Perencana Pernikahan di Indonesia -->
+<!-- Penawaran Hari Ini -->
+<section class="py-5 deals-section" 
+         style="background: linear-gradient(135deg, #ffd6e7, #ffe6cc, #e6ccff);">
+    <div class="container">
+        <div class="section-title mb-3 d-flex justify-content-between align-items-center">
+            <h3>Penawaran Hari Ini</h3>
+        </div>
+        <div class="row flex-nowrap overflow-auto">
+            
+            <!-- Card 1 -->
+            <div class="col-10 col-md-4 col-lg-3 mb-3">
+                <div class="card deal-card h-100 shadow-sm">
+                    <img src="{{ asset('images/prewed1.jpeg') }}" class="card-img-top" alt="deal">
+                    <div class="card-body">
+                        <span class="badge bg-danger mb-2">Hemat 500rb</span>
+                        <h6 class="fw-bold">Prewedding Paket A</h6>
+                        <p class="text-muted small">by Vendor A — Fotografi</p>
+                        <p>
+                            <del>IDR 4,500,000</del><br>
+                            <span class="fw-bold text-danger">IDR 3,999,000</span>
+                        </p>
+                        <span class="badge bg-secondary">Album</span>
+                        <span class="badge bg-secondary">Video</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-10 col-md-4 col-lg-3 mb-3">
+                <div class="card deal-card h-100 shadow-sm">
+                    <img src="{{ asset('images/band1.jpeg') }}" class="card-img-top" alt="deal">
+                    <div class="card-body">
+                        <span class="badge bg-danger mb-2">Harga Terbaik</span>
+                        <h6 class="fw-bold">Paket Wedding Music</h6>
+                        <p class="text-muted small">by Vendor B — Band Musik</p>
+                        <p>
+                            <del>IDR 12,000,000</del><br>
+                            <span class="fw-bold text-danger">IDR 10,500,000</span>
+                        </p>
+                        <span class="badge bg-secondary">Entertainment</span>
+                        <span class="badge bg-secondary">Band</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-10 col-md-4 col-lg-3 mb-3">
+                <div class="card deal-card h-100 shadow-sm">
+                    <img src="{{ asset('images/cincin1.jpeg') }}" class="card-img-top" alt="deal">
+                    <div class="card-body">
+                        <span class="badge bg-danger mb-2">Diskon 30%</span>
+                        <h6 class="fw-bold">Custom Cincin</h6>
+                        <p class="text-muted small">by Vendor C — Wedding Organizer</p>
+                        <p>
+                            <del>IDR 20,000,000</del><br>
+                            <span class="fw-bold text-danger">IDR 14,000,000</span>
+                        </p>
+                        <span class="badge bg-secondary">WO</span>
+                        <span class="badge bg-secondary">Full Day</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-10 col-md-4 col-lg-3 mb-3">
+                <div class="card deal-card h-100 shadow-sm">
+                    <img src="{{ asset('images/penyanyi1.jpeg') }}" class="card-img-top" alt="deal">
+                    <div class="card-body">
+                        <span class="badge bg-danger mb-2">Diskon 30%</span>
+                        <h6 class="fw-bold">Deluxe Music</h6>
+                        <p class="text-muted small">by Vendor C — Wedding Organizer</p>
+                        <p>
+                            <del>IDR 20,000,000</del><br>
+                            <span class="fw-bold text-danger">IDR 14,000,000</span>
+                        </p>
+                        <span class="badge bg-secondary">WO</span>
+                        <span class="badge bg-secondary">Full Day</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Perencanaan Pernikahan di Indonesia -->
     <section class="py-5">
         <div class="container">
             <div class="section-title mb-3 d-flex justify-content-between align-items-center">
                 <div>
-                    <h3>Perencana Pernikahan di Indonesia</h3>
+                    <h3>Perencanaan Pernikahan di Indonesia</h3>
                     <small class="text-muted">Lihat rekomendasi dengan semua budget</small>
                 </div>
             </div>
@@ -374,46 +480,83 @@
         </div>
     </section>
 
+ <!-- Gallery -->
+    <section class="py-5 bg-white" id="gallery">
+    <div class="container">
+        <h3 class="text-center mb-5 fw-bold" style="font-family: 'Playfair Display', serif;">Galeri</h3>
+        <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-touch="true">
+            <div class="carousel-inner">
+                @foreach($gallery as $index => $img)
+                    <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                        <img src="{{ $img }}" 
+                            class="d-block w-100 rounded shadow-sm" 
+                            style="height:450px; object-fit:cover;" 
+                            alt="Galeri">
+                    </div>
+                @endforeach
+            </div>
+            
+            <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+            <div class="carousel-indicators">
+                @foreach($gallery as $index => $img)
+                    <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="{{ $index }}" 
+                            class="{{ $index === 0 ? 'active' : '' }}" aria-current="true"></button>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
     <!-- Footer -->
-    <footer class="bg-light py-5 border-top">
-        <div class="container">
-            <div class="row text-center text-md-start align-items-start">
-
-                <!-- Kolom Kiri -->
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <h4 class="fw-bold text-primary">JeWePe</h4>
-                    <p class="text-muted mt-3" style="max-width: 600px;">
-                        Hari spesial Anda seharusnya dipenuhi dengan kebahagiaan, cinta, dan<br>
-                        momen tak terlupakan. Tujuan kami adalah membuat pengalaman panjangnya<br>
-                        perencanaan pernikahan Anda menjadi menyenangkan.
-                    </p>
-                </div>
-
-                <!-- Kolom Tengah -->
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <h5 class="fw-bold mb-3">Navigasi</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="{{ route("home") }}" class="text-decoration-none text-muted d-block mb-2">Beranda</a></li>
-                        <li><a href="{{ route("katalogs") }}" class="text-decoration-none text-muted d-block mb-2">Katalog</a></li>
-                        <li><a href="{{ route("tentang-kami") }}" class="text-decoration-none text-muted d-block">Tentang Kami</a></li>
-                    </ul>
-                </div>
-
-                <!-- Kolom Kanan -->
-                <div class="col-md-4">
-                    <h5 class="fw-bold mb-3">Kontak Kami</h5>
-                    <p class="mb-1 text-muted">📞 +62-812-8888-77</p>
-                    <p class="text-muted">✉️ <a href="mailto:JeWePe@gmail.com"
-                            class="text-decoration-none text-muted">JeWePe@gmail.com</a></p>
-                    <a href="mailto:JeWePe@gmail.com" class="btn btn-primary btn-sm mt-2">Kirim Email</a>
-                </div>
+<footer class="bg-light py-5 border-top">
+    <div class="container">
+        <div class="row text-center text-md-start align-items-start">
+            <!-- Kolom Kiri -->
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h4 class="fw-bold text-primary">JeWePe</h4>
+                <p class="text-muted mt-3" style="max-width: 600px;">
+                    Hari spesial Anda seharusnya dipenuhi dengan kebahagiaan, cinta, dan<br>
+                    momen tak terlupakan. Tujuan kami adalah membuat pengalaman panjangnya<br>
+                    perencanaan pernikahan Anda menjadi menyenangkan.
+                </p>
             </div>
 
-            <!-- Garis Pembatas dan Copyright -->
-            <hr class="my-4">
-            <p class="text-center text-muted small mb-0">&copy; 2025 JeWePe. All rights reserved.</p>
+            <!-- Kolom Tengah -->
+            <div class="col-md-4 mb-4 mb-md-0">
+                <h5 class="fw-bold mb-3">Navigasi</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#hero" class="text-decoration-none text-muted d-block mb-2">Beranda</a></li>
+                    <li><a href="#katalog" class="text-decoration-none text-muted d-block mb-2">Katalog</a></li>
+                    <li><a href="#about" class="text-decoration-none text-muted d-block">Tentang Kami</a></li>
+                </ul>
+            </div>
+
+            <!-- Kolom Kanan -->
+            <div class="col-md-4" id="contact">
+                <h5 class="fw-bold mb-3">Kontak Kami</h5>
+                <p class="mb-1 text-muted">📞 +62-812-9780-028</p>
+                <p class="text-muted">
+                    ✉️ <a href="mailto:JeWePe@gmail.com" class="text-decoration-none text-muted">JeWePe@gmail.com</a>
+                </p>
+                <a href="mailto:JeWePe@gmail.com" class="btn btn-primary btn-sm mt-2">Kirim Email</a>
+            </div>
         </div>
-    </footer>
+    </div>
+
+    <!-- 🔽 Garis Full Width -->
+    <hr class="my-4 m-0">
+
+    <!-- Copyright -->
+    <div class="text-center py-3 bg-light">
+        <p class="text-muted small mb-0">&copy; 2025 JeWePe. All rights reserved.</p>
+    </div>
+</footer>
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

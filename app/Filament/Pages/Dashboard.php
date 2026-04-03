@@ -17,7 +17,11 @@ class Dashboard extends Page
             'total'    => Pemesanan::count(),
             'request'  => Pemesanan::where('status', 'Request')->count(),
             'approved' => Pemesanan::where('status', 'Approved')->count(),
-            'reject' => Pemesanan::where('status', 'reject')->count(),
         ];
+    }
+
+    public function getRecentOrders()
+    {
+        return Pemesanan::latest()->take(5)->get();
     }
 }

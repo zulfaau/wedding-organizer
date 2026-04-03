@@ -122,7 +122,6 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('tentang-kami') }}">Tentang Kami</a></li>
                 </ul>
                 <div class="d-flex">
-                    <a class="btn btn-primary ms-lg-3" href="{{ route("katalogs") }}">Pesan Sekarang</a>
                 </div>
             </div>
         </div>
